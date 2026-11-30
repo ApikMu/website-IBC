@@ -13,15 +13,17 @@ body.registration-page { background-color: #0b4f32; }
   min-height: 100svh;
   align-items: center;
   justify-content: center;
-  padding: max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-top)) 0
-    max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-bottom));
+  padding:
+    max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-top))
+    max(clamp(0.75rem, 3.5vw, 2rem), env(safe-area-inset-right))
+    max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-bottom))
+    max(clamp(0.75rem, 3.5vw, 2rem), env(safe-area-inset-left));
 }
 
 .registration-container {
   width: 100%;
   max-width: 80rem;
   margin: 0 auto;
-  padding: 0 clamp(0.75rem, 3.5vw, 2rem);
 }
 
 .registration-card {
@@ -75,6 +77,26 @@ body.registration-page { background-color: #0b4f32; }
 .registration-back-link:focus-visible {
   outline: 3px solid #facc15;
   outline-offset: 3px;
+}
+
+.registration-closed-panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid rgba(167, 243, 208, 0.5);
+  border-radius: 1.5rem;
+  background: rgba(2, 44, 34, 0.78);
+  color: #fff;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.registration-closed-instagram-card {
+  min-width: 0;
+  border-radius: 1.25rem;
 }
 
 .registration-open-panel {
@@ -342,6 +364,11 @@ body.registration-page { background-color: #0b4f32; }
     }
 
     @media (min-width: 640px) {
+      .registration-closed-panel {
+        grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.72fr);
+        align-items: center;
+      }
+
       .registration-open-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }

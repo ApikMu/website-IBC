@@ -6,8 +6,12 @@
   <title>Pendaftaran UKM IBC</title>
   <meta name="description" content="Informasi terbaru pendaftaran anggota UKM IKOPIN BADMINTON CLUB.">
   <meta name="theme-color" content="#0b4f32">
-  <link rel="icon" href="../Image/Logo/favicon.webp?v=4" type="image/webp">
-  <link rel="icon" href="../Image/Logo/favicon.jpg?v=4" type="image/jpeg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pendaftaran UKM IBC">
+  <meta property="og:description" content="Informasi terbaru pendaftaran anggota UKM IKOPIN BADMINTON CLUB.">
+  <script defer src="/_vercel/insights/script.js"></script>
+  <link rel="icon" type="image/png" sizes="256x256" href="/Image/Logo/favicon.png">
+  <link rel="icon" type="image/x-icon" href="/Image/Logo/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -33,29 +37,29 @@
         <span>Kembali ke Beranda</span>
       </a>
 
-      <div id="registration-closed" class="relative z-10 flex flex-col gap-8 rounded-[1.5rem] border border-emerald-100/50 bg-emerald-950/55 p-5 backdrop-blur-[3px] sm:flex-row sm:items-start sm:justify-between sm:p-7">
+      <div id="registration-closed" class="registration-closed-panel">
         <div class="max-w-2xl">
           <div class="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-900">
             <i class="fa-solid fa-lock"></i> <span id="registration-closed-status">Pendaftaran akan Segera Dibuka</span>
           </div>
           <h1 id="registration-closed-title" class="mt-5 text-3xl font-extrabold leading-tight text-white sm:text-5xl">Pendaftaran akan segera dibuka</h1>
-          <p class="mt-5 text-base leading-relaxed text-emerald-50 sm:text-lg">Satu langkah lagi buat jadi bagian dari UKM IBC! Penasaran kapan pendaftaran resminya dibuka? Pantau terus linimasa kami dan langsung isi formulirnya pas pendaftaran dibuka!</p>
+          <p class="mt-5 text-base leading-relaxed text-emerald-50 sm:text-lg">Ikuti akun Instagram resmi UKM IBC untuk mendapatkan informasi terbaru seputar pendaftaran, kegiatan, dan keseruan bersama keluarga besar.</p>
         </div>
-        <div class="flex shrink-0 flex-col gap-3">
-          <a href="https://www.instagram.com/ibcikopin" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-950 px-5 py-3 font-bold text-white transition hover:bg-slate-700">
-            <i class="fa-brands fa-instagram"></i> Instagram Kami
-          </a>
-        </div>
-        <section id="registration-closed-countdown-card" class="registration-countdown-card" aria-label="Waktu hingga pendaftaran dibuka">
-          <div class="registration-countdown-copy">
-            <span class="registration-countdown-indicator" aria-hidden="true"></span>
-            <div>
-              <p class="registration-countdown-label">Pendaftaran dibuka dalam</p>
-              <p class="registration-countdown-date">Senin, 19 Oktober 2026</p>
+        <article class="registration-open-card registration-instagram-card registration-closed-instagram-card">
+          <div class="registration-card-heading">
+            <span class="registration-instagram-icon" aria-hidden="true">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            </span>
+            <div class="registration-card-copy">
+              <p class="registration-card-eyebrow">Ikuti keseruan kami</p>
+              <h2 class="text-lg font-bold">Instagram Resmi IBC</h2>
+              <p class="registration-card-description">@ibcikopin · Kegiatan, cerita, dan kabar terbaru tentang keluarga IBC.</p>
             </div>
           </div>
-          <p id="registration-closed-countdown" class="registration-countdown-value" role="timer" aria-live="off">-- hari --:--:--</p>
-        </section>
+          <a href="https://www.instagram.com/ibcikopin" target="_blank" rel="noopener noreferrer" class="registration-open-link registration-instagram-link">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i> Kunjungi Instagram Kami
+          </a>
+        </article>
       </div>
 
       <div id="registration-open-page" class="registration-open-panel hidden">
@@ -64,7 +68,7 @@
               <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span> Pendaftaran Dibuka
             </div>
             <h1 class="registration-open-title">Saatnya bergabung dengan keluarga besar IBC</h1>
-            <p class="registration-open-description">Pendaftaran anggota baru UKM IBC telah resmi dibuka. Kenali lebih dekat berbagai kegiatan kami dan lengkapi formulir pendaftarannya untuk bergabung bersama keluarga besar IBC..</p>
+            <p class="registration-open-description">Pendaftaran anggota baru UKM IBC telah resmi dibuka. Kenali lebih dekat berbagai kegiatan kami dan lengkapi formulir pendaftarannya untuk bergabung bersama keluarga besar IBC.</p>
         </header>
 
         <section class="registration-countdown-card" aria-label="Waktu pendaftaran tersisa">
@@ -72,7 +76,7 @@
             <span class="registration-countdown-indicator" aria-hidden="true"></span>
             <div>
               <p class="registration-countdown-label">Pendaftaran akan ditutup dalam</p>
-              <p class="registration-countdown-date">Kamis, 19 November 2026</p>
+              <p id="registration-page-date" class="registration-countdown-date">Kamis, 19 November 2026</p>
             </div>
           </div>
           <p id="registration-page-countdown" class="registration-countdown-value" role="timer" aria-live="off">-- hari --:--:--</p>
