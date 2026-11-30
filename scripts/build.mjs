@@ -11,8 +11,6 @@ const publicFiles = [
   'robots.txt',
   'Image/Logo/favicon.ico',
   'Image/Logo/favicon.png',
-  'Image/Logo/favicon.webp',
-  'Image/Logo/favicon.jpg',
   'assets/css/site.css',
   'style.css',
   'app.js',
