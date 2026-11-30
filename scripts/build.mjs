@@ -1,4 +1,4 @@
-import { access, cp, copyFile, mkdir, rm } from 'node:fs/promises';
+import { access, cp, copyFile, mkdir, readdir, readFile, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -7,6 +7,10 @@ const outputDirectory = join(projectRoot, 'dist');
 
 const publicFiles = [
   'index.html',
+  '404.html',
+  'robots.txt',
+  'Image/Logo/favicon.ico',
+  'Image/Logo/favicon.png',
   'Image/Logo/favicon.webp',
   'Image/Logo/favicon.jpg',
   'assets/css/site.css',
@@ -73,6 +77,29 @@ for (const directory of publicDirectories) {
     join(outputDirectory, directory),
     { recursive: true },
   );
+}
+
+async function assertExactPath(baseDirectory, relativePath) {
+  const parts = relativePath.split('/').filter(Boolean);
+  let current = baseDirectory;
+  for (const part of parts) {
+    const entries = await readdir(current);
+    if (!entries.includes(part)) {
+      throw new Error(`Asset missing or case mismatch in dist/: ${relativePath}`);
+    }
+    current = join(current, part);
+  }
+}
+
+const appScript = await readFile(join(projectRoot, 'app.js'), 'utf8');
+const imageRefs = [...appScript.matchAll(/['"](Image\/[^'"]+)['"]/g)].map((match) => match[1].split('?')[0]);
+
+for (const imageRef of imageRefs) {
+  const webpRef = imageRef.replace(/\.(?:jpe?g)$/i, '.webp');
+  const jpgRef = /\.(?:jpe?g)$/i.test(imageRef) ? imageRef : imageRef.replace(/\.webp$/i, '.jpg');
+  await assertExactPath(outputDirectory, imageRef);
+  await assertExactPath(outputDirectory, webpRef);
+  await assertExactPath(outputDirectory, jpgRef);
 }
 
 console.log(`Static site ready in ${outputDirectory}`);

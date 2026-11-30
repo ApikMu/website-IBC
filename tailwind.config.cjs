@@ -1,7 +1,22 @@
 module.exports = {
   content: [
-    './**/*.html',
+    './index.html',
+    './404.html',
     './app.js',
+    './pengurus/**/*.html',
+    './pendaftaran/**/*.html',
+    './turnamen_eksternal/**/*.html',
+    './pengukuhan/**/*.html',
+    './musyawarah_Anggota/**/*.html',
+    './bukber/**/*.html',
+    './gathering/**/*.html',
+    './latihan_rutin/**/*.html',
+    './persahabatan/**/*.html',
+    './sparing_rangking/**/*.html',
+    './turnamen_internal/**/*.html',
+    './demo_unc/**/*.html',
+    './anniversarry/**/*.html',
+    './endgrading/**/*.html',
   ],
   theme: {
     extend: {

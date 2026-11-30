@@ -2,29 +2,6 @@ if ('scrollRestoration' in window.history) {
     window.history.scrollRestoration = 'auto';
 }
 
-function supportsFlexGap() {
-    const flex = document.createElement('div');
-    const firstChild = document.createElement('div');
-    const secondChild = document.createElement('div');
-    flex.style.display = 'flex';
-    flex.style.flexDirection = 'column';
-    flex.style.rowGap = '1px';
-    flex.style.position = 'absolute';
-    flex.style.visibility = 'hidden';
-    firstChild.style.height = '1px';
-    secondChild.style.height = '1px';
-    flex.appendChild(firstChild);
-    flex.appendChild(secondChild);
-    document.body.appendChild(flex);
-    const supported = flex.scrollHeight === 3;
-    flex.parentNode.removeChild(flex);
-    return supported;
-}
-
-if (!supportsFlexGap()) {
-    document.documentElement.classList.add('no-flex-gap');
-}
-
 function createHomeReturnUrl(pageRoot, params) {
     const returnUrl = new URL(`${pageRoot}index.html`, window.location.href);
     const returnY = params.get('returnY');
@@ -79,9 +56,19 @@ function restoreSavedScrollPosition() {
 
 function getRegistrationDates() {
     return {
-        openingDate: new Date(2026, 9, 19),
-        closingDate: new Date(2026, 10, 19),
+        openingDate: new Date('2026-10-19T00:00:00+07:00'),
+        closingDate: new Date('2026-11-19T00:00:00+07:00'),
     };
+}
+
+function formatRegistrationDate(date) {
+    return date.toLocaleDateString('id-ID', {
+        timeZone: 'Asia/Jakarta',
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+    });
 }
 
 function formatRegistrationCountdown(remaining) {
@@ -351,17 +338,17 @@ function updateRegistrationState() {
         ? 'Dibuka dalam'
         : 'Ditutup dalam';
     document.getElementById('registration-countdown-date').textContent =
-        (isUpcoming ? openingDate : closingDate).toLocaleDateString('id-ID', {
-            weekday: 'long',
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-        });
+        formatRegistrationDate(isUpcoming ? openingDate : closingDate);
     document.getElementById('registration-form-card').classList.toggle('hidden', !isOpen);
     document.querySelectorAll('[data-registration-link]').forEach((link) => {
         link.href = target;
         link.removeAttribute('target');
         link.removeAttribute('rel');
+        if (link.closest('nav') || link.closest('#cta')) {
+            link.textContent = isOpen
+                ? (link.closest('nav') ? 'DAFTAR ANGGOTA' : 'Daftar Anggota')
+                : (link.closest('nav') ? 'INFO PENDAFTARAN' : 'Info Pendaftaran');
+        }
     });
 
     if (isRegistrationPeriod) {
@@ -432,21 +419,18 @@ if (document.body.classList.contains('registration-page')) {
         document.getElementById('registration-closed-title').textContent = isUpcoming
             ? 'Pendaftaran segera dibuka'
             : 'Sampai jumpa di pendaftaran berikutnya';
-        document.getElementById('registration-closed-countdown-card').classList.toggle(
-            'hidden',
-            !isUpcoming,
-        );
 
         if (isUpcoming || isOpen) {
             window.setTimeout(updateRegistrationPage, 1000);
         }
 
         if (isOpen) {
+            const countdownDate = document.getElementById('registration-page-date');
+            if (countdownDate) {
+                countdownDate.textContent = formatRegistrationDate(closingDate);
+            }
             const countdown = document.getElementById('registration-page-countdown');
             countdown.textContent = formatRegistrationCountdown(closingDate - now);
-        } else if (isUpcoming) {
-            document.getElementById('registration-closed-countdown').textContent =
-                formatRegistrationCountdown(openingDate - now);
         }
     }
 
@@ -493,47 +477,47 @@ if (document.getElementById('detail-content')) {
         turnamen: {
           title: 'Dokumentasi Turnamen Eksternal',
           images: [
-            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/WhatsApp Image 2026-09-27 at 20.09.20.jpeg',
-            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/1. IMG_3520.JPG',
-            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/1. IMG_7953.JPG',
-            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/2. IMG_3503.JPG',
-            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/2. IMG_7735.JPG',
+            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/WhatsApp Image 2026-09-27 at 20.09.20.jpg',
+            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/1. IMG_3520.jpg',
+            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/1. IMG_7953.jpg',
+            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/2. IMG_3503.jpg',
+            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/2. IMG_7735.jpg',
             'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/IMG_2028.jpg',
             'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/IMG_2050.jpg',
             'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/IMG_2066.jpg',
             'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/IMG_2073.jpg',
             'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/IMG_2104.jpg',
             'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/IMG_2117.jpg',
-            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/IMG_7809.JPG',
-            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/IMG_7810.JPG',
-            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/IMG_7832.JPG',
-            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/IMG_7849.JPG',
-            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/IMG_7882.JPG',
-            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/IMG_7887.JPG',
-            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/IMG_7901.JPG',
-            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/IMG_7957.JPG',
-            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/4. IMG_4173.JPG',
-            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/4. IMG_4180.JPG',
-            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/4. IMG_4181.JPG',
-            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/4. IMG_4182.JPG',
+            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/IMG_7809.jpg',
+            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/IMG_7810.jpg',
+            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/IMG_7832.jpg',
+            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/IMG_7849.jpg',
+            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/IMG_7882.jpg',
+            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/IMG_7887.jpg',
+            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/IMG_7901.jpg',
+            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/IMG_7957.jpg',
+            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/4. IMG_4173.jpg',
+            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/4. IMG_4180.jpg',
+            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/4. IMG_4181.jpg',
+            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/4. IMG_4182.jpg',
             'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/5. IMG_2141.jpg',
-            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/5. IMG_7755.JPG'
+            'Image/Dokumentasi/PROGRAM_KERJA/Turnamen_Eksternal/5. IMG_7755.jpg'
           ]
         },
         pengukuhan: {
           title: 'Dokumentasi Pengukuhan',
           images: [
-            'Image/Dokumentasi/PROGRAM_KERJA/Pengukuhan/1. IMG_9633.JPG',
-            'Image/Dokumentasi/PROGRAM_KERJA/Pengukuhan/1. IMG_9668.JPG',
-            'Image/Dokumentasi/PROGRAM_KERJA/Pengukuhan/1. IMG_9817.JPG',
+            'Image/Dokumentasi/PROGRAM_KERJA/Pengukuhan/1. IMG_9633.jpg',
+            'Image/Dokumentasi/PROGRAM_KERJA/Pengukuhan/1. IMG_9668.jpg',
+            'Image/Dokumentasi/PROGRAM_KERJA/Pengukuhan/1. IMG_9817.jpg',
             'Image/Dokumentasi/PROGRAM_KERJA/Pengukuhan/2. AIMG_2634.jpg',
             'Image/Dokumentasi/PROGRAM_KERJA/Pengukuhan/2. AIMG_2654.jpg',
-            'Image/Dokumentasi/PROGRAM_KERJA/Pengukuhan/2. IMG_0043.JPG',
-            'Image/Dokumentasi/PROGRAM_KERJA/Pengukuhan/2. IMG_0108.JPG',
-            'Image/Dokumentasi/PROGRAM_KERJA/Pengukuhan/2. KIMG_0246.JPG',
-            'Image/Dokumentasi/PROGRAM_KERJA/Pengukuhan/2. KIMG_0321.JPG',
-            'Image/Dokumentasi/PROGRAM_KERJA/Pengukuhan/3. IMG_0398.JPG',
-            'Image/Dokumentasi/PROGRAM_KERJA/Pengukuhan/3. IMG_0439.JPG',
+            'Image/Dokumentasi/PROGRAM_KERJA/Pengukuhan/2. IMG_0043.jpg',
+            'Image/Dokumentasi/PROGRAM_KERJA/Pengukuhan/2. IMG_0108.jpg',
+            'Image/Dokumentasi/PROGRAM_KERJA/Pengukuhan/2. KIMG_0246.jpg',
+            'Image/Dokumentasi/PROGRAM_KERJA/Pengukuhan/2. KIMG_0321.jpg',
+            'Image/Dokumentasi/PROGRAM_KERJA/Pengukuhan/3. IMG_0398.jpg',
+            'Image/Dokumentasi/PROGRAM_KERJA/Pengukuhan/3. IMG_0439.jpg',
             'Image/Dokumentasi/PROGRAM_KERJA/Pengukuhan/3. IMG_20251101_183755.jpg'
           ]
         },
@@ -674,64 +658,76 @@ if (document.getElementById('detail-content')) {
         turnamen: {
           type: 'list',
           title: 'Turnamen Eksternal',
+          meta: ['Kategori: Program Kerja', 'Cakupan: Se-Jawa Barat', 'Peserta: SMA/SMK/MAN Sederajat'],
           list: ['Mengadakan kompetisi bergengsi dengan sasaran SMA/SMK/MAN sederajat dengan cakupan wilayah se-Jawa Barat.', 'Membuka kolaborasi sekaligus branding kampus IKOPIN UNIVERSITY.', 'Meningkatkan wawasan serta ide pengurus melalui pengelolaan teknis berskala regional.']
         },
         pengukuhan: {
           type: 'list',
           title: 'Pengukuhan',
-          list: ['Menjadi momen resmi pembukaan pendaftaran anggota baru.', 'Membentuk Karakter dan jiwa kepemimpinan anggota serta menyatukan komitmen dalam satu semangat kebersamaan.', 'Memperkenalkan UKM IBC kepada anggota demi keselarasan.']
+          meta: ['Kategori: Program Kerja', 'Sasaran: Calon Anggota Baru'],
+          list: ['Menjadi momen resmi pembukaan pendaftaran anggota baru.', 'Membentuk karakter dan jiwa kepemimpinan anggota serta menyatukan komitmen dalam satu semangat kebersamaan.', 'Memperkenalkan UKM IBC kepada anggota demi keselarasan.']
         },
         musyawarah: {
           type: 'list',
           title: 'Musyawarah Anggota',
-          list: ['Forum musyawarah sekaligus pemegang kedaulatan tertinggi di dalam UKM IBC.', 'Forum menjadi ruang demokrasi di mana seluruh anggota memiliki hak suara untuk mengevaluasi kinerja organisasi, menyampaikan aspirasi, dan merumuskan kebijakan strategis', 'Momentum terlantiknya ketua umum baru, sekaligus menjadi ruang transparansi bagi seluruh anggota untuk meninjau proyeksi visi, gagasan, dan arah gerak kepemimpinan IBC ke depannya.']
+          meta: ['Kategori: Program Kerja', 'Peserta: Seluruh Anggota UKM IBC'],
+          list: ['Forum musyawarah sekaligus pemegang kedaulatan tertinggi di dalam UKM IBC.', 'Forum menjadi ruang demokrasi di mana seluruh anggota memiliki hak suara untuk mengevaluasi kinerja organisasi, menyampaikan aspirasi, dan merumuskan kebijakan strategis.', 'Momentum terlantiknya ketua umum baru, sekaligus menjadi ruang transparansi bagi seluruh anggota untuk meninjau proyeksi visi, gagasan, dan arah gerak kepemimpinan IBC ke depannya.']
         }
       },
       kegiatan: {
         bukber: {
           type: 'list',
           title: 'Bukber',
+          meta: ['Kategori: Kegiatan Kebersamaan', 'Peserta: Keluarga Besar IBC'],
           list: ['Menjadi momentum kebersamaan antar anggota dalam suasana santai.', 'Mempererat hubungan dan membangun ikatan harmonis.']
         },
         gathering: {
           type: 'list',
           title: 'Gathering',
-          list: ['Menjadi wadah persatuan kembali arah tujuan organisasi.', 'Pendekatan individu anggota guna persatuan chemistry.']
+          meta: ['Kategori: Kegiatan Kebersamaan', 'Fokus: Kekompakan & Chemistry'],
+          list: ['Menjadi wadah persatuan kembali arah tujuan organisasi.', 'Pendekatan individu anggota guna memperkuat kebersamaan dan kekompakan.']
         },
         latihan: {
           type: 'list',
           title: 'Latihan Rutin',
+          meta: ['Jadwal: Selasa & Kamis, 15.30 WIB', 'Lokasi: Gedung Graha Suhardani'],
           list: ['Melatih teknik, stamina, dan konsistensi performa secara terjadwal.', 'Membentuk anggota yang disiplin, kuat, dan siap menghadapi kompetisi.']
         },
         persahabatan: {
           type: 'list',
           title: 'Persahabatan',
+          meta: ['Kategori: Sparing Antar Kampus', 'Mitra: UMB, UNLA, UNINUS'],
           list: ['Memperluas jaringan sportivitas melalui kegiatan bersama komunitas lain.', 'Menjadi sarana pembelajaran dan kolaborasi antarorganisasi.']
         },
         sparing: {
           type: 'list',
           title: 'Sparing Ranking',
+          meta: ['Kategori: Latihan Tanding Internal', 'Fokus: Evaluasi Peringkat'],
           list: ['Menilai perkembangan anggota melalui latihan tanding yang terstruktur.', 'Mendorong semangat berkompetisi secara sehat dan profesional.']
         },
         turnamen: {
           type: 'list',
           title: 'Turnamen Internal',
-          list: ['Memberikan pengalaman bertanding dalam lingkungan internal Kampus.', 'Membangun mental kompetitif, sportivitas, dan kebersamaan antar anggota.']
+          meta: ['Kategori: Kompetisi Internal', 'Lokasi: Lingkungan Kampus IKOPIN'],
+          list: ['Memberikan pengalaman bertanding dalam lingkungan internal kampus.', 'Membangun mental kompetitif, sportivitas, dan kebersamaan antar anggota.']
         },
         demo: {
           type: 'list',
           title: 'Demo UNC',
-          list: ['Memperkenalkan UKM IBC kepada mahasiswa Baru.', 'Menampilkan semangat, aktivitas, dan potensi UKM di lingkungan kampus.']
+          meta: ['Kategori: Pengenalan UKM', 'Sasaran: Mahasiswa Baru'],
+          list: ['Memperkenalkan UKM IBC kepada mahasiswa baru.', 'Menampilkan semangat, aktivitas, dan potensi UKM di lingkungan kampus.']
         },
         anniversary: {
           type: 'list',
           title: 'Anniversary IBC',
-          list: [ 'Memperingati hari jadi UKM IBC.','Merayakan perjalanan dan pencapaian UKM IBC bersama Keluarga besar IKOPIN BADMINTON CLUB.', 'Memperkuat rasa memiliki serta hubungan']
+          meta: ['Hari Jadi: 9 Desember 1984', 'Peserta: Keluarga Besar IBC'],
+          list: ['Memperingati hari jadi UKM IBC.', 'Merayakan perjalanan dan pencapaian UKM IBC bersama keluarga besar IKOPIN BADMINTON CLUB.', 'Memperkuat rasa memiliki serta hubungan kekeluargaan antar anggota.']
         },
         endgrading: {
           type: 'list',
           title: 'Endgrading',
-          list: ['moment mengenang kembali perjalanan serta polemik selama satu periode kebelakang','Menjadi agenda penutup untuk mengevaluasi proses kegiatan dan pembinaan.',]
+          meta: ['Kategori: Agenda Akhir Periode', 'Fokus: Evaluasi & Refleksi'],
+          list: ['Momen mengenang kembali perjalanan serta dinamika selama satu periode ke belakang.', 'Menjadi agenda penutup untuk mengevaluasi proses kegiatan dan pembinaan.']
         }
       }
     };
@@ -807,7 +803,7 @@ if (document.getElementById('detail-content')) {
         'Koordinator': { name: 'Yuli Zahra Aulia', cohort: '2023' },
         'Anggota 1': { name: 'Alika Zahra Tri Aulia', cohort: '2024' },
         'Anggota 2': { name: 'Amelia Nur Aisyah', cohort: '2023' },
-        'Anggota 3': { name: 'Najla shakira', cohort: '2025' },
+        'Anggota 3': { name: 'Najla Shakira', cohort: '2025' },
         'Anggota 4': { name: 'Axel Rafi Fahreza', cohort: '2023' },
         'Anggota 5': { name: 'Meisya Putri Lestari', cohort: '2025' },
         'Anggota 6': { name: 'Mugni Nursyifa', cohort: '2024' }
@@ -818,12 +814,12 @@ if (document.getElementById('detail-content')) {
         'Anggota 2': { name: 'Salsya Dwi Kaila', cohort: '2023' },
         'Anggota 3': { name: 'Devi Mila Karmila', cohort: '2023' },
         'Anggota 4': { name: 'Alma Nayla Wijaya', cohort: '2025' },
-        'Anggota 5': { name: 'jadidah Natalia S.Pandia', cohort: '2023' }
+        'Anggota 5': { name: 'Jadidah Natalia S. Pandia', cohort: '2023' }
       },
       'Divisi Media Kreatif & Design': {
         'Koordinator': { name: 'Delia Fauziah', cohort: '2024' },
         'Anggota 1': { name: 'Marissa Shafira Aulia', cohort: '2025' },
-        'Anggota 2': { name: 'Marshanda  Tri Utami', cohort: '2025' },
+        'Anggota 2': { name: 'Marshanda Tri Utami', cohort: '2025' },
         'Anggota 3': { name: 'Salma Maulina', cohort: '2025' },
         'Anggota 4': { name: 'Sarah Aulia', cohort: '2023' },
         'Anggota 5': { name: 'Salma Alfiyatun Nuri', cohort: '2025' }
@@ -852,25 +848,46 @@ if (document.getElementById('detail-content')) {
       }
     };
 
+    function renderDetailError(container) {
+      document.getElementById('page-title').textContent = 'Konten Tidak Tersedia';
+      document.getElementById('page-subtitle').textContent = 'Informasi yang Anda cari tidak ditemukan atau telah dipindahkan.';
+      container.innerHTML = '';
+      const box = document.createElement('div');
+      box.className = 'rounded-2xl border border-slate-200 bg-white p-6 text-center';
+      const msg = document.createElement('p');
+      msg.className = 'text-slate-600 mb-4';
+      msg.textContent = 'Silakan kembali ke halaman beranda untuk memilih program atau kegiatan lain.';
+      const back = document.createElement('a');
+      back.href = `${pageRoot}index.html`;
+      back.className = 'inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700';
+      back.textContent = 'Kembali ke Beranda';
+      box.appendChild(msg);
+      box.appendChild(back);
+      container.appendChild(box);
+    }
+
     function renderDetail(key, itemKey) {
+      const container = document.getElementById('detail-content');
       const data = contentMap[key];
       if (!data) {
-        throw new Error(`Unsupported detail section: ${key}`);
+        renderDetailError(container);
+        return false;
       }
       document.getElementById('page-title').textContent = data.title;
       document.getElementById('page-subtitle').textContent = data.subtitle;
       document.getElementById('page-eyebrow').classList.toggle('hidden', key === 'struktur');
 
-      const container = document.getElementById('detail-content');
       container.innerHTML = '';
 
       const sectionItems = itemInformationMap[key];
       const selectedItem = sectionItems && sectionItems[itemKey];
       if ((key === 'program' || key === 'kegiatan') && !selectedItem) {
-        throw new Error(`Unsupported detail item: ${key}/${itemKey || '(missing)'}`);
+        renderDetailError(container);
+        return false;
       }
       const items = selectedItem ? [selectedItem] : data.items;
       document.title = `${(selectedItem && selectedItem.title) || data.title.replace(/\n/g, ' ')} | UKM IBC`;
+      const galleryPhotos = [];
 
       items.forEach((item) => {
         if (item.type === 'list') {
@@ -881,29 +898,83 @@ if (document.getElementById('detail-content')) {
           title.className = 'text-xl font-bold text-slate-900 mb-4';
           title.textContent = item.title;
 
+          wrap.appendChild(title);
+
+          if (Array.isArray(item.meta) && item.meta.length > 0) {
+            const metaList = document.createElement('div');
+            metaList.className = 'detail-meta-list';
+            item.meta.forEach((metaText) => {
+              const chip = document.createElement('span');
+              chip.className = 'detail-meta-chip';
+              chip.textContent = metaText;
+              metaList.appendChild(chip);
+            });
+            wrap.appendChild(metaList);
+          }
+
           const ul = document.createElement('ul');
           ul.className = 'space-y-3 text-slate-600';
 
           item.list.forEach((entry) => {
             const li = document.createElement('li');
             li.className = 'flex gap-3';
-            li.innerHTML = '<span class="mt-1.5 inline-block h-2.5 w-2.5 shrink-0 aspect-square rounded-full bg-blue-600"></span><span>' + entry + '</span>';
+            const dot = document.createElement('span');
+            dot.className = 'mt-1.5 inline-block h-2.5 w-2.5 shrink-0 aspect-square rounded-full bg-blue-600';
+            dot.setAttribute('aria-hidden', 'true');
+            const text = document.createElement('span');
+            text.textContent = entry;
+            li.appendChild(dot);
+            li.appendChild(text);
             ul.appendChild(li);
           });
 
-          wrap.appendChild(title);
           wrap.appendChild(ul);
           container.appendChild(wrap);
         }
 
         if (item.type === 'structure') {
-            item.groups.forEach((group) => {
-              const groupSlug = group.title === 'Divisi Rumah Tangga Organisasi' ? 'rto' : group.title
-                .toLowerCase()
-                .replace(/^divisi\s+/, '')
-                .replace(/&/g, '-')
-                .replace(/[^a-z0-9]+/g, '-')
-                .replace(/^-|-$/g, '');
+          const toGroupSlug = (groupTitle) => (groupTitle === 'Divisi Rumah Tangga Organisasi' ? 'rto' : groupTitle
+            .toLowerCase()
+            .replace(/^divisi\s+/, '')
+            .replace(/&/g, '-')
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-|-$/g, ''));
+
+          const jumpNav = document.createElement('nav');
+          jumpNav.className = 'structure-jump-nav';
+          jumpNav.setAttribute('aria-label', 'Navigasi divisi kepengurusan');
+          const jumpIntro = document.createElement('div');
+          jumpIntro.className = 'structure-jump-intro';
+          const jumpTitle = document.createElement('span');
+          jumpTitle.className = 'structure-jump-title';
+          jumpTitle.textContent = 'Jelajahi kepengurusan';
+          const jumpDescription = document.createElement('p');
+          jumpDescription.className = 'structure-jump-description';
+          jumpDescription.textContent = 'Pilih divisi untuk langsung menuju bagian yang ingin dilihat.';
+          jumpIntro.appendChild(jumpTitle);
+          jumpIntro.appendChild(jumpDescription);
+          jumpNav.appendChild(jumpIntro);
+          const detailReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+          item.groups.forEach((group) => {
+            const groupSlug = toGroupSlug(group.title);
+            const jumpLink = document.createElement('a');
+            jumpLink.href = `#group-${groupSlug}`;
+            jumpLink.className = 'structure-jump-link';
+            jumpLink.textContent = group.title === 'Badan Pengurus Harian' ? 'BPH' : group.title;
+            jumpLink.addEventListener('click', (event) => {
+              const target = document.getElementById(`group-${groupSlug}`);
+              if (target) {
+                event.preventDefault();
+                target.scrollIntoView({ behavior: detailReducedMotion ? 'auto' : 'smooth', block: 'start' });
+              }
+            });
+            jumpNav.appendChild(jumpLink);
+          });
+          container.appendChild(jumpNav);
+
+          item.groups.forEach((group) => {
+            const groupSlug = toGroupSlug(group.title);
             const wrap = document.createElement('div');
               wrap.id = `group-${groupSlug}`;
               wrap.className = 'scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6';
@@ -934,11 +1005,21 @@ if (document.getElementById('detail-content')) {
               const displayPosition = group.title.startsWith('Divisi ')
                 ? (position === 'Koordinator' ? `Koordinator Divisi ${divisionName}` : `Anggota ${divisionName}`)
                 : position;
+              const photoIndex = galleryPhotos.length;
+              galleryPhotos.push({
+                webpSrc: encodeURI(imageUrl),
+                fallbackSrc: encodeURI(fallbackImageUrl),
+                alt: `Foto ${displayPosition} UKM IBC`,
+                caption: `${member.name} — ${displayPosition}`,
+                singleOnly: true,
+              });
               card.innerHTML = `
-                <picture class="responsive-picture w-full">
-                  <source srcset="${imageUrl}" type="image/webp">
-                  <img src="${fallbackImageUrl}" alt="Foto ${displayPosition} UKM IBC" loading="lazy" decoding="async" class="aspect-square w-full object-cover transition duration-700 ease-in-out will-change-transform group-hover:scale-105">
-                </picture>
+                <button type="button" class="documentation-gallery-trigger" aria-label="Perbesar foto ${member.name}" data-lightbox-index="${photoIndex}">
+                  <picture class="responsive-picture w-full">
+                    <source srcset="${encodeURI(imageUrl)}" type="image/webp">
+                    <img src="${encodeURI(fallbackImageUrl)}" alt="Foto ${displayPosition} UKM IBC" loading="lazy" decoding="async" class="aspect-square w-full object-cover transition duration-700 ease-in-out will-change-transform group-hover:scale-105">
+                  </picture>
+                </button>
                 <div class="p-4">
                   <h4 class="font-bold text-slate-900">${member.name}</h4>
                   <p class="mt-1 text-sm font-semibold text-blue-600">${displayPosition}</p>
@@ -983,24 +1064,22 @@ if (document.getElementById('detail-content')) {
             }
 
             gallery.images.forEach((src, index) => {
-              const isTurnamenFeatured = isTurnamenGallery && src.endsWith('/WhatsApp Image 2026-09-27 at 20.09.20.jpeg');
+              const isTurnamenFeatured = isTurnamenGallery && src.endsWith('/WhatsApp Image 2026-09-27 at 20.09.20.jpg');
               const imgWrap = document.createElement('div');
               imgWrap.className = `documentation-gallery-card group overflow-hidden rounded-2xl border border-slate-200${isTurnamenGallery ? ' turnamen-scroll-card' : ''}${isTurnamenFeatured ? ' turnamen-featured-image' : ''}`;
               if (key === 'kegiatan' && itemKey === 'persahabatan') {
                 imgWrap.classList.add('friendship-gallery-card');
               }
-              const imageUrl = `${pageRoot}${gallery.webp === false ? src : src.replace(/\.(?:jpe?g)$/i, '.webp')}`;
+              const imageUrl = `${pageRoot}${src.replace(/\.(?:jpe?g)$/i, '.webp')}`;
               const fallbackImageUrl = `${pageRoot}${/\.(?:jpe?g)$/i.test(src) ? src : src.replace(/\.webp(?=$|[?#])/i, '.jpg')}`;
               const picture = document.createElement('picture');
               picture.className = 'responsive-picture w-full';
-              if (gallery.webp !== false) {
-                const source = document.createElement('source');
-                source.srcset = imageUrl.replace(/ /g, '%20');
-                source.type = 'image/webp';
-                picture.appendChild(source);
-              }
+              const source = document.createElement('source');
+              source.srcset = encodeURI(imageUrl);
+              source.type = 'image/webp';
+              picture.appendChild(source);
               const img = document.createElement('img');
-              img.src = fallbackImageUrl;
+              img.src = encodeURI(fallbackImageUrl);
               img.alt = `${gallery.title} ${index + 1}`;
               img.loading = 'lazy';
               img.decoding = 'async';
@@ -1012,14 +1091,27 @@ if (document.getElementById('detail-content')) {
               if (key === 'kegiatan' && itemKey === 'sparing' && (index === 1 || index === 2)) {
                 img.style.objectPosition = 'center 40%';
               }
-              if (gallery.objectPositions && gallery.objectPositions[index]) {
-                img.style.objectPosition = gallery.objectPositions[index];
-              }
               if (src.endsWith('/IMG-20260720-WA0103.webp')) {
                 img.style.objectPosition = 'center 70%';
               }
               picture.appendChild(img);
-              imgWrap.appendChild(picture);
+
+              const photoIndex = galleryPhotos.length;
+              galleryPhotos.push({
+                webpSrc: encodeURI(imageUrl),
+                fallbackSrc: encodeURI(fallbackImageUrl),
+                alt: img.alt,
+                caption: `${gallery.title} (${index + 1}/${gallery.images.length})`,
+              });
+
+              const trigger = document.createElement('button');
+              trigger.type = 'button';
+              trigger.className = 'documentation-gallery-trigger';
+              trigger.setAttribute('aria-label', `Perbesar foto ${img.alt}`);
+              trigger.dataset.lightboxIndex = String(photoIndex);
+              trigger.appendChild(picture);
+
+              imgWrap.appendChild(trigger);
               grid.appendChild(imgWrap);
             });
 
@@ -1029,6 +1121,142 @@ if (document.getElementById('detail-content')) {
           container.appendChild(wrap);
         });
       }
+      return galleryPhotos;
+    }
+
+    function setupGalleryLightbox(photos) {
+      if (!photos || photos.length === 0) return;
+
+      const lightbox = document.createElement('div');
+      lightbox.className = 'gallery-lightbox';
+      lightbox.setAttribute('role', 'dialog');
+      lightbox.setAttribute('aria-modal', 'true');
+      lightbox.setAttribute('aria-label', 'Pratinjau foto dokumentasi');
+      lightbox.hidden = true;
+
+      const dialog = document.createElement('div');
+      dialog.className = 'gallery-lightbox-dialog';
+
+      const picture = document.createElement('picture');
+      const source = document.createElement('source');
+      source.type = 'image/webp';
+      const previewImg = document.createElement('img');
+      previewImg.className = 'gallery-lightbox-img';
+      previewImg.decoding = 'async';
+      picture.appendChild(source);
+      picture.appendChild(previewImg);
+
+      const caption = document.createElement('p');
+      caption.className = 'gallery-lightbox-caption';
+
+      const controls = document.createElement('div');
+      controls.className = 'gallery-lightbox-controls';
+
+      const prevBtn = document.createElement('button');
+      prevBtn.type = 'button';
+      prevBtn.className = 'gallery-lightbox-btn';
+      prevBtn.setAttribute('aria-label', 'Foto sebelumnya');
+      prevBtn.textContent = '‹ Sebelumnya';
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'gallery-lightbox-btn';
+      closeBtn.setAttribute('aria-label', 'Tutup pratinjau');
+      closeBtn.textContent = 'Tutup';
+
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'gallery-lightbox-btn';
+      nextBtn.setAttribute('aria-label', 'Foto berikutnya');
+      nextBtn.textContent = 'Berikutnya ›';
+
+      controls.append(prevBtn, closeBtn, nextBtn);
+      dialog.append(picture, caption, controls);
+      lightbox.appendChild(dialog);
+      document.body.appendChild(lightbox);
+
+      let activeIndex = 0;
+      let lastTrigger = null;
+
+      function showPhoto(index) {
+        activeIndex = (index + photos.length) % photos.length;
+        const photo = photos[activeIndex];
+        const singleMode = Boolean(photo.singleOnly) || photos.length <= 1;
+        if (photo.webpSrc) {
+          source.srcset = photo.webpSrc;
+          source.disabled = false;
+        } else {
+          source.removeAttribute('srcset');
+          source.disabled = true;
+        }
+        previewImg.src = photo.fallbackSrc;
+        previewImg.alt = photo.alt;
+        caption.textContent = photo.caption;
+        prevBtn.hidden = singleMode;
+        nextBtn.hidden = singleMode;
+      }
+
+      function preventScrollEvent(event) {
+        if (!lightbox.hidden) {
+          event.preventDefault();
+        }
+      }
+
+      function openLightbox(index, trigger) {
+        lastTrigger = trigger || null;
+        showPhoto(index);
+        lightbox.hidden = false;
+        document.documentElement.classList.add('lightbox-open');
+        document.body.classList.add('lightbox-open');
+        closeBtn.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.hidden = true;
+        document.documentElement.classList.remove('lightbox-open');
+        document.body.classList.remove('lightbox-open');
+        if (lastTrigger) lastTrigger.focus();
+      }
+
+      document.getElementById('detail-content').addEventListener('click', (event) => {
+        const trigger = event.target.closest('.documentation-gallery-trigger');
+        if (!trigger) return;
+        const idx = Number(trigger.dataset.lightboxIndex);
+        if (Number.isInteger(idx)) {
+          openLightbox(idx, trigger);
+        }
+      });
+
+      prevBtn.addEventListener('click', () => showPhoto(activeIndex - 1));
+      nextBtn.addEventListener('click', () => showPhoto(activeIndex + 1));
+      closeBtn.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+      window.addEventListener('wheel', preventScrollEvent, { passive: false });
+      window.addEventListener('touchmove', preventScrollEvent, { passive: false });
+      document.addEventListener('keydown', (event) => {
+        if (lightbox.hidden) return;
+        const currentPhoto = photos[activeIndex];
+        const singleMode = Boolean(currentPhoto && currentPhoto.singleOnly) || photos.length <= 1;
+        if (event.key === 'Escape') {
+          closeLightbox();
+          return;
+        }
+        if (!singleMode && event.key === 'ArrowLeft') {
+          event.preventDefault();
+          showPhoto(activeIndex - 1);
+          return;
+        }
+        if (!singleMode && event.key === 'ArrowRight') {
+          event.preventDefault();
+          showPhoto(activeIndex + 1);
+          return;
+        }
+        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) {
+          event.preventDefault();
+        }
+      });
     }
 
     const params = new URLSearchParams(window.location.search);
@@ -1040,12 +1268,15 @@ if (document.getElementById('detail-content')) {
     });
     const returnUrl = createHomeReturnUrl(pageRoot, params);
 
-    document.querySelectorAll('body.detail-page nav a[href*="index.html"]').forEach((link) => {
+    document.querySelectorAll('body.detail-page nav a[aria-label="Kembali"]').forEach((link) => {
       link.href = returnUrl.href;
     });
 
     const key = section;
-    renderDetail(key, item);
+    const renderedPhotos = renderDetail(key, item);
+    if (Array.isArray(renderedPhotos)) {
+      setupGalleryLightbox(renderedPhotos);
+    }
 
     if (key === 'program' && item === 'turnamen') {
       const cards = Array.from(document.querySelectorAll('.turnamen-scroll-card'));
@@ -1089,12 +1320,35 @@ if (document.getElementById('detail-content')) {
     }
 
     if (key === 'struktur' && group) {
+      const detailReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       window.addEventListener('load', () => {
         const target = document.getElementById(`group-${group}`) || document.getElementById(`position-${group}`);
         if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          target.scrollIntoView({ behavior: detailReducedMotion ? 'auto' : 'smooth', block: 'start' });
         }
       });
     }
   
+}
+
+if (!document.body.classList.contains('registration-page')) {
+  const backToTopBtn = document.createElement('button');
+  backToTopBtn.type = 'button';
+  backToTopBtn.className = 'back-to-top-btn';
+  backToTopBtn.setAttribute('aria-label', 'Kembali ke atas');
+  backToTopBtn.title = 'Kembali ke atas';
+  backToTopBtn.innerHTML = '<i class="fa-solid fa-arrow-up" aria-hidden="true"></i>';
+  document.body.appendChild(backToTopBtn);
+
+  function updateBackToTopVisibility() {
+    backToTopBtn.classList.toggle('is-visible', window.scrollY > 400);
+  }
+
+  backToTopBtn.addEventListener('click', () => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+
+  window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+  updateBackToTopVisibility();
 }

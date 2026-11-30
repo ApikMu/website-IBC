@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Halaman Tidak Ditemukan | UKM IBC</title>
+  <meta name="description" content="Halaman yang Anda cari tidak ditemukan di situs UKM IKOPIN BADMINTON CLUB.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" type="image/png" sizes="256x256" href="/Image/Logo/favicon.png">
+  <link rel="icon" type="image/x-icon" href="/Image/Logo/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      font-family: 'Inter', sans-serif;
+      color: #f8fafc;
+      background: radial-gradient(circle at top right, rgba(37, 99, 235, 0.25), transparent 50%),
+                  radial-gradient(circle at bottom left, rgba(16, 185, 129, 0.22), transparent 55%),
+                  #0f172a;
+    }
+    .not-found-card {
+      width: 100%;
+      max-width: 34rem;
+      padding: 2.5rem 2rem;
+      border-radius: 1.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 23, 42, 0.85);
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .not-found-logo {
+      width: 4.5rem;
+      height: 4.5rem;
+      margin: 0 auto 1.25rem;
+      border-radius: 9999px;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+    .not-found-code {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #93c5fd;
+    }
+    .not-found-title {
+      margin: 0.75rem 0 0;
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .not-found-desc {
+      margin: 1rem 0 0;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: #cbd5e1;
+    }
+    .not-found-actions {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+    .not-found-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.5rem;
+      border-radius: 9999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 150ms ease, background-color 150ms ease;
+    }
+    .not-found-btn--primary {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .not-found-btn--primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+    .not-found-btn--secondary {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e2e8f0;
+    }
+    .not-found-btn--secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body>
+  <main class="not-found-card">
+    <picture>
+      <source srcset="/Image/Logo/Organisasi/LOGO_IBC.webp" type="image/webp">
+      <img src="/Image/Logo/Organisasi/LOGO_IBC.jpg" alt="Logo UKM IBC" class="not-found-logo">
+    </picture>
+    <p class="not-found-code">Error 404</p>
+    <h1 class="not-found-title">Halaman Tidak Ditemukan</h1>
+    <p class="not-found-desc">Maaf, halaman atau tautan yang Anda tuju tidak tersedia atau telah dipindahkan.</p>
+    <div class="not-found-actions">
+      <a href="/index.html" class="not-found-btn not-found-btn--primary">Kembali ke Beranda</a>
+      <a href="/pendaftaran/pendaftaran.html" class="not-found-btn not-found-btn--secondary">Info Pendaftaran</a>
+    </div>
+  </main>
+</body>
+</html>
